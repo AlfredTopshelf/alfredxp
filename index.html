@@ -249,6 +249,7 @@ p{margin:0 0 18px}
 .plan span{display:block;color:var(--muted);font-size:16px;line-height:1.5}
 @media (max-width:999px){
   .dayx{grid-template-columns:1fr;gap:28px}
+  .moments{margin-top:0}
   .dayx--flip .dayx__media{order:0}
   .dayx__theme{font-size:clamp(3.4rem,14vw,5rem)}
 }
@@ -258,6 +259,20 @@ p{margin:0 0 18px}
   .dayx__media--wide .main{aspect-ratio:4/3}
   .dayx__media figcaption{font-size:12.5px;padding:28px 9px 8px}
 }
+
+.moments{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:2px;margin-top:calc(28px - clamp(28px,5vw,80px))}
+.moments::-webkit-scrollbar{display:none}
+.moment{position:relative;flex:0 0 clamp(150px,19vw,236px);margin:0;aspect-ratio:9/16;overflow:hidden;background:var(--surface);scroll-snap-align:start}
+.moment video,.moment img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.moment video{opacity:0;transition:opacity .4s var(--ease)}
+.moment.is-loaded video{opacity:1}
+.moment figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 12px 11px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.8));font-size:14px;font-weight:500;color:var(--ivory);pointer-events:none}
+.moment__toggle{position:absolute;top:0;right:0;z-index:2;width:48px;height:48px;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.moment__toggle::before{content:"";position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(201,168,76,.75)}
+.moment__toggle::after{content:"";position:absolute;top:18px;right:18px;box-sizing:border-box;width:0;height:0;border-left:10px solid var(--gold-soft);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.moment.is-playing .moment__toggle::after{top:18px;right:19px;width:10px;height:12px;border:0;border-left:3px solid var(--gold-soft);border-right:3px solid var(--gold-soft)}
+.moment__toggle:hover::before{background:rgba(201,168,76,.25)}
+@media (max-width:560px){.moment{flex-basis:44%}}
 
 .depart{position:relative;min-height:clamp(380px,50vw,560px);display:flex;align-items:flex-end;overflow:hidden;margin-top:clamp(20px,3vw,40px)}
 .depart picture,.depart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
@@ -591,6 +606,12 @@ fieldset.field{border:0;padding:0;margin:0}
             <li><div><b>Welcome dinner</b><span>The first long table of the trip.</span></div></li>
           </ul>
         </div>
+              <div class="moments reveal" role="group" aria-label="More from this day">
+          <figure class="moment moment--clip"><img src="/media/clips/d1-pool-poster.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Sunlight moving across an infinity pool above the ocean"><video class="js-clip" muted loop playsinline preload="none" data-src="/media/clips/d1-pool-v1.mp4" aria-hidden="true" tabindex="-1"></video><button class="moment__toggle js-clip-toggle" type="button" data-label="The pool, first thing" aria-label="Play clip: The pool, first thing"></button><figcaption>The pool, first thing</figcaption></figure>
+          <figure class="moment moment--clip"><img src="/media/clips/d1-palms-poster.jpg" width="540" height="960" loading="lazy" decoding="async" alt="A stone path between palm trees, leading down toward the sea"><video class="js-clip" muted loop playsinline preload="none" data-src="/media/clips/d1-palms-v1.mp4" aria-hidden="true" tabindex="-1"></video><button class="moment__toggle js-clip-toggle" type="button" data-label="The path down" aria-label="Play clip: The path down"></button><figcaption>The path down</figcaption></figure>
+          <figure class="moment"><picture><source type="image/webp" srcset="/img/xp/d1-pool2-540.webp"><img src="/img/xp/d1-pool2-540.jpg" width="540" height="960" loading="lazy" decoding="async" alt="A guest in an Alfred blanket sitting at the edge of a pool, facing the ocean"></picture><figcaption>Nowhere to be</figcaption></figure>
+          <figure class="moment"><picture><source type="image/webp" srcset="/img/table-600.webp"><img src="/img/table-600.jpg" width="600" height="750" loading="lazy" decoding="async" alt="Glasses raised over a candlelit dinner" style="object-position:62% 50%"></picture><figcaption>The long table</figcaption></figure>
+        </div>
       </article>
 
       <!-- DAY 2 -->
@@ -634,6 +655,12 @@ fieldset.field{border:0;padding:0;margin:0}
             <li><div><b>The ritual</b><span>Cocoa, coffee and a limited-edition Alfred, guided by a facilitator.</span></div></li>
           </ul>
         </div>
+              <div class="moments reveal" role="group" aria-label="More from this day">
+          <figure class="moment moment--clip"><img src="/media/clips/d2-pod-poster.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Hands holding a freshly opened cacao pod"><video class="js-clip" muted loop playsinline preload="none" data-src="/media/clips/d2-pod-v1.mp4" aria-hidden="true" tabindex="-1"></video><button class="moment__toggle js-clip-toggle" type="button" data-label="Opening the pod" aria-label="Play clip: Opening the pod"></button><figcaption>Opening the pod</figcaption></figure>
+          <figure class="moment moment--clip"><img src="/media/clips/d2-beans-poster.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Two cupped hands full of cacao beans"><video class="js-clip" muted loop playsinline preload="none" data-src="/media/clips/d2-beans-v1.mp4" aria-hidden="true" tabindex="-1"></video><button class="moment__toggle js-clip-toggle" type="button" data-label="Cacao, by the handful" aria-label="Play clip: Cacao, by the handful"></button><figcaption>Cacao, by the handful</figcaption></figure>
+          <figure class="moment moment--clip"><img src="/media/clips/d2-grind-poster.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Cacao being ground by hand on a stone"><video class="js-clip" muted loop playsinline preload="none" data-src="/media/clips/d2-grind-v1.mp4" aria-hidden="true" tabindex="-1"></video><button class="moment__toggle js-clip-toggle" type="button" data-label="Ground by hand" aria-label="Play clip: Ground by hand"></button><figcaption>Ground by hand</figcaption></figure>
+          <figure class="moment moment--clip"><img src="/media/clips/d2-buy-poster.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Bags of chocolate being laid out on a wooden table"><video class="js-clip" muted loop playsinline preload="none" data-src="/media/clips/d2-buy-v1.mp4" aria-hidden="true" tabindex="-1"></video><button class="moment__toggle js-clip-toggle" type="button" data-label="Chocolate from the maker" aria-label="Play clip: Chocolate from the maker"></button><figcaption>Chocolate from the maker</figcaption></figure>
+        </div>
       </article>
 
       <!-- DAY 3 -->
@@ -670,6 +697,12 @@ fieldset.field{border:0;padding:0;margin:0}
             <li><div><b>Dinner</b><span>Together, at the long table.</span></div></li>
             <li><div><b>Pool night</b><span>A DJ, music and cocktails by the pool.</span></div></li>
           </ul>
+        </div>
+              <div class="moments reveal" role="group" aria-label="More from this day">
+          <figure class="moment moment--clip"><img src="/media/clips/d3-ride-poster.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Following an off-road buggy along the coast road"><video class="js-clip" muted loop playsinline preload="none" data-src="/media/clips/d3-ride-v1.mp4" aria-hidden="true" tabindex="-1"></video><button class="moment__toggle js-clip-toggle" type="button" data-label="The ride out" aria-label="Play clip: The ride out"></button><figcaption>The ride out</figcaption></figure>
+          <figure class="moment moment--clip"><img src="/media/clips/d3-bbq-poster.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Lunch being prepared on banana leaves beside the river"><video class="js-clip" muted loop playsinline preload="none" data-src="/media/clips/d3-bbq-v1.mp4" aria-hidden="true" tabindex="-1"></video><button class="moment__toggle js-clip-toggle" type="button" data-label="BBQ by the river" aria-label="Play clip: BBQ by the river"></button><figcaption>BBQ by the river</figcaption></figure>
+          <figure class="moment moment--clip"><img src="/media/clips/d3-falls-poster.jpg" width="540" height="960" loading="lazy" decoding="async" alt="A waterfall pouring down a mossy rock face"><video class="js-clip" muted loop playsinline preload="none" data-src="/media/clips/d3-falls-v1.mp4" aria-hidden="true" tabindex="-1"></video><button class="moment__toggle js-clip-toggle" type="button" data-label="Under the falls" aria-label="Play clip: Under the falls"></button><figcaption>Under the falls</figcaption></figure>
+          <figure class="moment"><picture><source type="image/webp" srcset="/img/xp/d3-arms-540.webp"><img src="/img/xp/d3-arms-540.jpg" width="540" height="960" loading="lazy" decoding="async" alt="A guest in an Alfred cap, arms open, facing the waterfall"></picture><figcaption>Arriving</figcaption></figure>
         </div>
       </article>
 
@@ -714,6 +747,12 @@ fieldset.field{border:0;padding:0;margin:0}
             <li><div><b>Lunch</b><span>Long, unhurried, together.</span></div></li>
             <li><div><b>Free time</b><span>The beach, the pool or a nap. Your call.</span></div></li>
           </ul>
+        </div>
+              <div class="moments reveal" role="group" aria-label="More from this day">
+          <figure class="moment"><picture><source type="image/webp" srcset="/img/mornings-600.webp"><img src="/img/mornings-600.jpg" width="600" height="750" loading="lazy" decoding="async" alt="Guests stretching on mats in an open-air pavilion above the coastline" style="object-position:42% 50%"></picture><figcaption>Yoga, above the coast</figcaption></figure>
+          <figure class="moment moment--clip"><img src="/media/clips/d4-beach-poster.jpg" width="540" height="960" loading="lazy" decoding="async" alt="A wide, empty beach at low tide under a blue sky"><video class="js-clip" muted loop playsinline preload="none" data-src="/media/clips/d4-beach-v1.mp4" aria-hidden="true" tabindex="-1"></video><button class="moment__toggle js-clip-toggle" type="button" data-label="The beach, to yourselves" aria-label="Play clip: The beach, to yourselves"></button><figcaption>The beach, to yourselves</figcaption></figure>
+          <figure class="moment"><picture><source type="image/webp" srcset="/img/xp/d4-sky-540.webp"><img src="/img/xp/d4-sky-540.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Two hands holding Alfred bars up against the sky on the beach"></picture><figcaption>Free time</figcaption></figure>
+          <figure class="moment"><picture><source type="image/webp" srcset="/img/horizon-600.webp"><img src="/img/horizon-600.jpg" width="600" height="750" loading="lazy" decoding="async" alt="A guest sitting on a rock above the sea as evening falls" style="object-position:50% 50%"></picture><figcaption>Taking it all in</figcaption></figure>
         </div>
       </article>
 
@@ -1181,12 +1220,39 @@ fieldset.field{border:0;padding:0;margin:0}
         navLinks.forEach(function(a){
           var active = a.getAttribute('href') === '#' + e.target.id;
           a.classList.toggle('is-active', active);
-          if (active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          if (active) {
+            a.setAttribute('aria-current', 'true');
+            var bar = a.parentNode;
+            if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+          } else { a.removeAttribute('aria-current'); }
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('.js-day').forEach(function(d){ dayObs.observe(d); });
   }
+
+  /* ---------- day clips: short silent loops, loaded and played only while on screen ---------- */
+  var autoClips = !reduceMotion && !saveData && 'IntersectionObserver' in window;
+  var clipObs = autoClips ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var fig = e.target, v = fig.querySelector('video');
+      if (e.isIntersecting) { if (!fig.hasAttribute('data-stopped')) startClip(v); }
+      else if (!v.paused) { v.pause(); }
+    });
+  }, { threshold: 0.35 }) : null;
+  function startClip(v){ if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); tryPlay(v); }
+  document.querySelectorAll('.js-clip').forEach(function(v){
+    var fig = v.closest('.moment');
+    var btn = fig.querySelector('.js-clip-toggle');
+    var label = btn.getAttribute('data-label');
+    v.addEventListener('playing', function(){ fig.classList.add('is-loaded', 'is-playing'); btn.setAttribute('aria-label', 'Pause clip: ' + label); });
+    v.addEventListener('pause', function(){ fig.classList.remove('is-playing'); btn.setAttribute('aria-label', 'Play clip: ' + label); });
+    btn.addEventListener('click', function(){
+      if (v.paused) { fig.removeAttribute('data-stopped'); startClip(v); }
+      else { fig.setAttribute('data-stopped', '1'); v.pause(); }
+    });
+    if (clipObs) clipObs.observe(fig);
+  });
 
   /* ---------- reveal on scroll ---------- */
   var items = document.querySelectorAll('.reveal');

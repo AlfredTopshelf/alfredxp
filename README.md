@@ -9,7 +9,9 @@ The custom domain is set by the `CNAME` file; `.nojekyll` tells Pages to serve t
 - `media/` — the Vivara film, web encodes (720p plays in the hero, 1080p in the full-screen player, a tiny blurred copy behind the desktop hero) and its poster frames.
   When you replace one, give it a new file name (e.g. `-v2`) and update the path in `index.html`, so no visitor keeps an old copy.
 - `img/` — stills taken from the film, the Alfred Experience logo, the fleur-de-lis ornament.
-- `img/xp/` — JayBe's Costa Rica photos (Feb 2026) used in the day-by-day agenda.
+- `img/xp/` — JayBe's Costa Rica photos (Feb 2026) used in the day-by-day agenda. `d4-shore` is an AI edit of his beach photo (a bystander removed).
+- `media/clips/` — short silent loops (540×960, about 3–6 s) cut from JayBe's own videos, with a poster frame each. They load and play only while on screen, each has a pause button, and nothing autoplays for visitors who ask for reduced motion or data saving.
+  Cuts were chosen so that guides and makers are not identifiable (hands and tables only), and the number plate in `d3-ride` is blurred.
 - `img/vivara/` — estate and villa photos from Vivara's own pages; `media/vivara-film-*` is Vivara's trailer, trimmed.
 - `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, icons, `og-image.jpg` (link preview).
 - `vercel.json` only matters if the site ever moves to Vercel (cache + security headers); GitHub Pages ignores it.
