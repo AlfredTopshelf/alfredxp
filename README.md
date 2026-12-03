@@ -9,6 +9,8 @@ The custom domain is set by the `CNAME` file; `.nojekyll` tells Pages to serve t
 - `media/` — the Vivara film, web encodes (720p plays in the hero, 1080p in the full-screen player, a tiny blurred copy behind the desktop hero) and its poster frames.
   When you replace one, give it a new file name (e.g. `-v2`) and update the path in `index.html`, so no visitor keeps an old copy.
 - `img/` — stills taken from the film, the Alfred Experience logo, the fleur-de-lis ornament.
+- `img/xp/` — JayBe's Costa Rica photos (Feb 2026) used in the day-by-day agenda.
+- `img/vivara/` — estate and villa photos from Vivara's own pages; `media/vivara-film-*` is Vivara's trailer, trimmed.
 - `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, icons, `og-image.jpg` (link preview).
 - `vercel.json` only matters if the site ever moves to Vercel (cache + security headers); GitHub Pages ignores it.
 
@@ -23,7 +25,7 @@ The form sends each request straight from the browser to Klaviyo (client Subscri
 To change the list, edit `KLAVIYO` near the top of the script in `index.html`.
 
 ## Copy rules
-No substance-specific language and no effect claims anywhere on this site. Prices and dates are not published; they go out with each invitation.
+No substance-specific language and no effect claims anywhere on this site. Vivara's brand book also keeps these words off anything carrying its name: ceremony, retreat, journey, healing, sacred, sanctuary, transformational, mindfulness, bespoke, detox. Prices and dates are not published; they go out with each invitation.
 
 ## DNS (GoDaddy)
 - `A` records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
